@@ -127,3 +127,12 @@ ArloEQ/
 $env:QT_QPA_PLATFORM = "offscreen"
 python -m unittest discover -s tests -v
 ```
+
+---
+
+## Contributors
+
+- **Abiyyu Daffa Revanzha** ([@abiyyurevanzha](https://github.com/abiyyurevanzha)) — Creator & Maintainer
+- **Claude** — AI Assistant
+- **Antigravity** — AI Coding Agent
+
