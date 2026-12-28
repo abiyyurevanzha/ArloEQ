@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="ArloEQ Abstract Logo">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#181C23"/>
+      <stop offset="100%" stop-color="#0E1013"/>
+    </linearGradient>
+
+    <radialGradient id="ambientGlow" cx="50%" cy="52%" r="48%">
+      <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.28"/>
+      <stop offset="55%" stop-color="#06B6D4" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="waveGrad" x1="15%" y1="80%" x2="85%" y2="20%">
+      <stop offset="0%" stop-color="#3B82F6"/>
+      <stop offset="52%" stop-color="#06B6D4"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+
+    <linearGradient id="arcGrad" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.25"/>
+      <stop offset="35%" stop-color="#60A5FA" stop-opacity="0.9"/>
+      <stop offset="70%" stop-color="#2DD4BF" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0.25"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Dark squircle background -->
+  <rect x="8" y="8" width="240" height="240" rx="56" ry="56"
+        fill="url(#bgGrad)" stroke="#262B34" stroke-width="4"/>
+
+  <!-- Soft ambient glow -->
+  <circle cx="128" cy="130" r="96" fill="url(#ambientGlow)"/>
+
+  <!-- Flowing subtle harmonic sine wave arc -->
+  <path d="M 34 134 C 68 134, 72 80, 108 86 C 142 92, 146 174, 180 166 C 202 161, 208 132, 222 128"
+        fill="none" stroke="url(#arcGrad)" stroke-width="5"
+        stroke-linecap="round" opacity="0.62"/>
+
+  <!-- 5 asymmetric geometric vertical EQ spectrum capsules -->
+  <g fill="url(#waveGrad)">
+    <rect x="48"  y="108" width="22" height="58"  rx="11"/>
+    <rect x="82"  y="72"  width="22" height="114" rx="11"/>
+    <rect x="116" y="48"  width="24" height="160" rx="12"/>
+    <rect x="152" y="86"  width="22" height="92"  rx="11"/>
+    <rect x="186" y="64"  width="22" height="122" rx="11"/>
+  </g>
+</svg>

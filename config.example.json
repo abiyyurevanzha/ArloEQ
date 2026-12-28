@@ -1,0 +1,20 @@
+{
+  "apo_profile_path": "C:\\Program Files\\EqualizerAPO\\config\\auto_eq_profile.txt",
+  "dry_run": true,
+  "auto_eq_enabled": true,
+  "operation_mode": "hybrid",
+  "eq_format": "graphic",
+  "active_preset": "Balanced Clarity",
+  "ema_alpha": 0.2,
+  "damping_factor": 0.4,
+  "hysteresis_db": 0.5,
+  "silence_threshold_dbfs": -55.0,
+  "q_factor": 1.41,
+  "smtc_poll_interval_sec": 1.0,
+  "minimize_to_tray": true,
+  "voices_boost_db": 0.0,
+  "bass_boost_db": 0.0,
+  "treble_boost_db": 0.0,
+  "surround_enabled": false,
+  "loudness_boost_db": 0.0
+}

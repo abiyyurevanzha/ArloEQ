@@ -1,0 +1,33 @@
+# Local runtime config (use config.example.json as template)
+config.json
+
+# Logs and temporary files
+logs/
+*.log
+*.tmp
+logs_out.txt
+logs_err.txt
+
+# Python cache & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+
+# Packaging / build outputs
+build/
+dist/
+*.spec
+
+# IDE / OS metadata
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
+.DS_Store

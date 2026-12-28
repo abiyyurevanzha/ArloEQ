@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "presets": [
+    {
+      "name": "Movie Clarity",
+      "description": "Dialog lantang, bass bertenaga, dan treble terbuka ala mode Movie Nahimic.",
+      "builtin": true,
+      "gains_db": {
+        "32": 2.5,
+        "64": 4.0,
+        "125": 1.5,
+        "250": -2.0,
+        "500": 1.0,
+        "1000": 3.5,
+        "2000": 5.5,
+        "4000": 4.5,
+        "8000": 4.5,
+        "16000": 3.5
+      }
+    },
+    {
+      "name": "Balanced Clarity",
+      "description": "Bass solid dan terkontrol, low-mid rapi tanpa kesan mendem, vokal dan treble jernih.",
+      "builtin": true,
+      "gains_db": {
+        "32": 2.0,
+        "64": 2.5,
+        "125": 0.5,
+        "250": -1.5,
+        "500": -1.0,
+        "1000": 0.0,
+        "2000": 1.5,
+        "4000": 2.0,
+        "8000": 1.5,
+        "16000": 1.0
+      }
+    },
+    {
+      "name": "Warm Bass",
+      "description": "Penekanan hangat pada sub-bass dan mid-bass dengan treble halus untuk dengar santai.",
+      "builtin": true,
+      "gains_db": {
+        "32": 4.0,
+        "64": 4.5,
+        "125": 2.0,
+        "250": 0.0,
+        "500": -0.5,
+        "1000": -0.5,
+        "2000": 0.0,
+        "4000": 0.5,
+        "8000": 0.0,
+        "16000": -0.5
+      }
+    },
+    {
+      "name": "Vocal & Acoustic",
+      "description": "Fokus pada kejelasan vokal, instrumen akustik, dan detail upper-mid hingga air band.",
+      "builtin": true,
+      "gains_db": {
+        "32": -1.0,
+        "64": 0.0,
+        "125": -0.5,
+        "250": -1.0,
+        "500": 0.5,
+        "1000": 1.5,
+        "2000": 2.5,
+        "4000": 2.0,
+        "8000": 1.5,
+        "16000": 1.5
+      }
+    },
+    {
+      "name": "Gaming Footsteps",
+      "description": "Sub-bass dikontrol rapi agar ledakan tidak menutup langkah kaki dan arah suara.",
+      "builtin": true,
+      "gains_db": {
+        "32": 0.0,
+        "64": 1.5,
+        "125": 0.5,
+        "250": -2.0,
+        "500": 0.5,
+        "1000": 2.5,
+        "2000": 4.5,
+        "4000": 5.0,
+        "8000": 4.0,
+        "16000": 2.5
+      }
+    }
+  ]
+}
