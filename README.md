@@ -1,23 +1,33 @@
-# ArloEQ — Adaptive 10-Band Equalizer for Windows 11
+<p align="center">
+  <img src="assets/arloeq_logo.png" alt="ArloEQ Logo" width="96" />
+</p>
 
-**ArloEQ** adalah aplikasi desktop Windows 11 berbasis **Python + PySide6** yang mendeteksi audio sistem secara real-time (WASAPI loopback), membaca metadata media aktif (Windows SMTC), lalu menyesuaikan Equalizer 10-band secara otomatis ke **Equalizer APO** dengan proteksi anti-clipping (Auto-Preamp).
+<h1 align="center">ArloEQ</h1>
+
+<p align="center">
+  Adaptive 10-band Windows 11 desktop equalizer powered by PySide6, WASAPI loopback FFT, Windows SMTC, and Equalizer APO.
+</p>
+
+<p align="center">
+  <strong>English</strong> | <a href="README.id.md">Bahasa Indonesia</a>
+</p>
 
 ---
 
-## Fitur Utama
-- **Mode A — Metadata Profile Matcher (Prioritas Utama):** Membaca judul/artis/status dari browser (Chrome, Zen, Firefox, YouTube) maupun media player lewat Windows SMTC dan mencocokkannya dengan `data/song_profiles.json`.
-- **Mode B — Real-Time Adaptive FFT Analyzer (Fallback Otomatis):** Menganalisis audio output Windows lewat `pyaudiowpatch` (Hann window + 10 octave-centered bins 32 Hz–16 kHz), lengkap dengan Silence Gate, Damping Factor, EMA smoothing, dan Hysteresis deadband `0.5 dB`.
-- **Auto-Preamp (Anti-Clipping):** Menghitung `Preamp: -(max(0, max(gains)) + 0.5) dB` secara otomatis.
-- **Format Equalizer APO Ganda:** Mendukung `GraphicEQ:` maupun Parametric PEQ (`Filter: ON PK ... Q 1.41`).
-- **Atomic File Writer + Dry-Run Fallback:** Menulis ke file `.tmp` lalu `os.replace()` dengan retry 3×. Jika tidak ada izin tulis di `Program Files`, aplikasi otomatis beralih ke mode Dry-Run tanpa crash.
-- **Dark Mode UI & System Tray:** Dibangun dengan PySide6, visualisasi spektrum real-time `QPainter`, kontrol cepat **Voices / Bass / Treble**, **Loudness Lift**, **Surround: ON/OFF**, dan ikon System Tray.
-- **Diagnostik Equalizer APO Otomatis:** Memeriksa `config.txt`, konflik `peace.txt`, dan status hook perangkat aktif lewat tombol **Check APO Health** & **Open Device Selector**.
+## Key Features
+- **Mode A — Metadata Profile Matcher (Primary):** Reads active media title, artist, and playback status from browsers (Chrome, Zen, Firefox, YouTube) and media players via Windows SMTC, matching against `data/song_profiles.json`.
+- **Mode B — Real-Time Adaptive FFT Analyzer (Automatic Fallback):** Captures Windows system output via `pyaudiowpatch` (Hann window, zero-padded FFT, 10 octave-centered bands 32 Hz–16 kHz) with Silence Gate, Damping Factor, EMA smoothing, and `0.5 dB` hysteresis deadband.
+- **Auto-Preamp (Anti-Clipping):** Automatically computes `Preamp: -(max(0, max(gains)) + 0.5) dB` (with optional stereo widening headroom and capped **Loudness Lift**).
+- **Dual Equalizer APO Output:** Supports both `GraphicEQ:` and Parametric PEQ (`Filter: ON PK ... Q ...`) with configurable Q-factor.
+- **Quick Tone & Spatial Controls:** **Voices**, **Bass**, **Treble**, **Loudness Lift (cap 0 dB)**, and **Surround: ON/OFF** (also accessible from the System Tray menu).
+- **Atomic File Writer & Dry-Run Fallback:** Writes to a temporary `.tmp` file and swaps via `os.replace()` with 3× retries. Automatically falls back to temporary Dry-Run on `PermissionError` without crashing.
+- **Equalizer APO Health Diagnostics:** Read-only check of `config.txt`, `peace.txt` conflict detection, and active Windows device registry hooks with one-click **Check APO Health** and **Open Device Selector** actions.
 
 ---
 
-## 1. Setup Conda Environment & Instalasi Dependency
+## 1. Conda Environment Setup & Installation
 
-Gunakan **Conda** hanya untuk membuat environment Python 3.11, lalu instal seluruh library melalui **`pip`** agar bebas konflik dependency:
+Use **Conda** only to create the Python 3.11 environment, then install all Python packages with **`pip`** to avoid dependency conflicts:
 
 ```powershell
 conda create -n arloeq python=3.11 -y
@@ -25,103 +35,103 @@ conda activate arloeq
 pip install -r requirements.txt
 ```
 
-> Catatan: Jangan menggunakan `conda install` untuk dependency Python proyek ini.
+> Note: Do not use `conda install` for the Python dependencies in this project.
 
 ---
 
-## 2. Pengaturan Audio Windows (Penting)
+## 2. Windows Audio Setup (Important)
 
-1. **Matikan / Flatkan Nahimic** (atau software EQ bawaan laptop lain) agar tidak terjadi *double-processing*.
-2. **Konfigurasi Equalizer APO:**
-   Buka file:
+1. **Disable or flatten Nahimic** (or any other built-in laptop EQ) to avoid double-processing.
+2. **Configure Equalizer APO:**
+   Open:
    ```
    C:\Program Files\EqualizerAPO\config\config.txt
    ```
-   Tambahkan baris berikut di bagian paling bawah:
+   Add the following line (replacing `Include: peace.txt` if you no longer use Peace):
    ```
    Include: auto_eq_profile.txt
    ```
-   *(Opsional)* Pastikan akun Windows Anda memiliki izin **Modify / Write** pada folder `C:\Program Files\EqualizerAPO\config` (atau pada file `auto_eq_profile.txt` yang dibuat di sana):
-   - Klik kanan folder `C:\Program Files\EqualizerAPO\config` → **Properties** → **Security** → **Edit...** → pilih akun **Users** → centang **Modify** → **OK**.
-   - Jika izin tidak diberikan, ArloEQ tetap aman berjalan di mode **Dry-Run** (tidak crash) dan dapat diuji dengan tombol **Test Write** di tab **Settings**.
+3. **Enable Equalizer APO on your active playback device:**
+   Run `C:\Program Files\EqualizerAPO\DeviceSelector.exe` as **Administrator**, check your active **Headphones** / **Speakers**, click **OK**, and restart Windows if prompted.
+4. *(Optional)* Ensure your Windows account has **Modify / Write** access to `C:\Program Files\EqualizerAPO\config` (right-click folder → **Properties** → **Security** → **Edit...** → **Users** → check **Modify**).
 
 ---
 
-## 3. Aset Logo & Regenerasi Ikon (Opsional)
+## 3. Logo Assets & Icon Regeneration (Optional)
 
-File ikon siap pakai sudah tersedia di folder `assets/`:
-- `assets/arloeq_logo.svg` (logo utama vektor)
-- `assets/arloeq_tray.svg` (variasi kontras tinggi untuk System Tray 16×16 px)
+Pre-rendered assets are included in `assets/`:
+- `assets/arloeq_logo.svg` (main vector logo)
+- `assets/arloeq_tray.svg` (high-contrast variant for 16×16 px System Tray)
 - `assets/arloeq_logo.png` (256×256 px)
-- `assets/arloeq_logo.ico` (multi-size 16–256 px untuk Window/Taskbar Windows 11)
+- `assets/arloeq_logo.ico` (multi-size 16–256 px Windows icon)
 
-Jika Anda mengubah SVG, jalankan ulang:
+If you modify the SVG files, regenerate PNG/ICO icons with:
 ```powershell
 python assets/generate_icons.py
 ```
 
 ---
 
-## 4. Menjalankan & Menguji ArloEQ
+## 4. Running & Testing ArloEQ
 
-### Langkah A — Uji Awal di Mode Dry-Run (Default Aman)
+### Step A — Initial Test in Dry-Run Mode (Safe Default)
 ```powershell
 conda activate arloeq
 python main.py
 ```
-1. Pastikan badge **`[Dry-Run]`** tampil di header.
-2. Putar musik/video di browser atau media player.
-3. Amati bar spektrum real-time bergerak, kurva EQ berubah halus, nilai `Preamp:` ikut terhitung, dan preview file APO tampil di tab **Settings → Live Equalizer APO Output Preview**.
-4. Klik **Save Current as Song Profile** untuk menyimpan kurva favorit lagu yang sedang diputar.
+1. Confirm the **`[Dry-Run]`** badge appears in the header.
+2. Play music or video in a browser or media player.
+3. Watch the real-time spectrum bars, smooth EQ curve, and auto-computed `Preamp:` preview inside **Settings → Live Equalizer APO Output Preview**.
+4. Click **Save Current as Song Profile** to store a custom EQ curve for the current track.
 
-### Langkah B — Aktifkan Mode Live (Equalizer APO)
-1. Buka tab **Settings**.
-2. Klik **Test Write** untuk memastikan path `C:\Program Files\EqualizerAPO\config\auto_eq_profile.txt` dapat ditulis.
-3. Hilangkan centang **Dry-Run Mode**.
-4. ArloEQ akan memperbarui `auto_eq_profile.txt` secara atomik setiap kali ada perubahan band `>= 0.5 dB`. Equalizer APO menerapkan perubahan secara instan tanpa restart.
+### Step B — Switch to Live Mode (Equalizer APO)
+1. Open the **Settings** tab.
+2. Click **Check APO Health** and **Test Write** to verify Equalizer APO hooks and file permissions.
+3. Uncheck **Dry-Run Mode**.
+4. ArloEQ now updates `auto_eq_profile.txt` atomically whenever any band changes by `>= 0.5 dB`. Equalizer APO applies changes instantaneously without restarting.
 
 ---
 
-## 5. Struktur Proyek
+## 5. Project Structure
 
 ```text
 ArloEQ/
 ├── main.py                  # Entry point, single-instance lock, logging, Qt loop
-├── requirements.txt         # Daftar package pip
-├── config.json              # Konfigurasi aplikasi
-├── config.example.json      # Template konfigurasi default (salin ke config.json bila perlu)
-├── AUDIT.md                 # Hasil audit bug, perbaikan, kekurangan, dan roadmap
+├── requirements.txt         # pip dependency list
+├── config.example.json      # Default config template (copy to config.json if needed)
+├── AUDIT.md                 # Full bug audit, fixes, limitations, and roadmap
 ├── LICENSE                  # MIT License
-├── README.md
-├── .github/workflows/ci.yml # CI otomatis GitHub Actions (Windows, Python 3.11)
+├── README.md                # English documentation
+├── README.id.md             # Indonesian documentation
+├── .github/workflows/ci.yml # GitHub Actions CI (Windows, Python 3.11)
 ├── assets/
-│   ├── arloeq_logo.svg      # Logo utama vektor ArloEQ
-│   ├── arloeq_tray.svg      # Ikon kontras tinggi untuk System Tray
-│   ├── arloeq_logo.png      # Hasil render 256×256
+│   ├── arloeq_logo.svg      # Main ArloEQ vector logo
+│   ├── arloeq_tray.svg      # High-contrast System Tray icon
+│   ├── arloeq_logo.png      # Rendered 256×256 PNG
 │   ├── arloeq_logo.ico      # Multi-size Windows icon
-│   └── generate_icons.py    # Utilitas konversi SVG -> PNG/ICO
+│   └── generate_icons.py    # SVG → PNG/ICO converter
 ├── data/
-│   ├── presets.json         # Preset Balanced Clarity, Warm Bass, Vocal & Acoustic
-│   └── song_profiles.json   # Database profil lagu/artis SMTC
+│   ├── presets.json         # Built-in target presets
+│   └── song_profiles.json   # Local SMTC song/artist EQ profile database
 ├── core/
-│   ├── constants.py         # Konstanta 10 band, batas dB, skema dataclass & palette
-│   ├── audio_capture.py     # WASAPI loopback (pyaudiowpatch) + FFT 10-band
-│   ├── media_detector.py    # Windows SMTC reader (winrt + fallback winsdk)
+│   ├── constants.py         # 10-band constants, dB limits, dataclasses & palette
+│   ├── audio_capture.py     # WASAPI loopback (pyaudiowpatch) + 10-band FFT
+│   ├── media_detector.py    # Windows SMTC reader (winrt + winsdk fallback)
 │   ├── eq_engine.py         # Hybrid matcher, adaptive FFT, EMA, damping, hysteresis
-│   ├── apo_diagnostics.py   # Pemeriksaan read-only config.txt & hook registry APO
+│   ├── apo_diagnostics.py   # Read-only config.txt & registry hook checker
 │   ├── apo_writer.py        # Auto-preamp, GraphicEQ/PEQ formatter, atomic writer
-│   └── profile_manager.py   # Thread-safe CRUD JSON & SMTC profile matching
+│   └── profile_manager.py   # Thread-safe JSON CRUD & SMTC profile matching
 ├── ui/
-│   ├── main_window.py       # Window utama PySide6 (dark mode) & dialog profil
+│   ├── main_window.py       # Main PySide6 dark-mode window & profile dialogs
 │   ├── spectrum_widget.py   # Custom QPainter spectrum + EQ curve overlay
 │   └── tray_icon.py         # System Tray icon & quick menu
 └── tests/
-    └── test_arloeq_core.py  # Unit test & headless GUI smoke test
+    └── test_arloeq_core.py  # Unit tests & headless GUI smoke tests
 ```
 
 ---
 
-## 6. Menjalankan Pengujian Otomatis
+## 6. Running Automated Tests
 
 ```powershell
 $env:QT_QPA_PLATFORM = "offscreen"
@@ -136,3 +146,6 @@ python -m unittest discover -s tests -v
 - **Claude** — AI Assistant
 - **Antigravity** — AI Coding Agent
 
+## License
+
+Licensed under the [MIT License](LICENSE).
